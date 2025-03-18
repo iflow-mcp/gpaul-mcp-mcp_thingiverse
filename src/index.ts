@@ -18,10 +18,7 @@ export const mcpServer = new McpServer({
 });
 
 // Import all endpoints
-import './endpoints/getCategories';
-import './endpoints/getRandomThing';
-import './endpoints/getThings';
-import './endpoints/getThingsFromCategory';
+import './endpoints';
 
 // Main function
 async function main() {

@@ -116,4 +116,57 @@ export default class ThingiversePuppeteer {
   public async getThingById(thingId: number): Promise<Thing> {
     return this.makeRequest<Thing>(`${this.baseUrl}/things/${thingId}`);
   }
+
+  public async searchThingsPaginated(
+    term: string,
+    page = 1,
+    perPage = 20,
+    sortBy: 'relevant' | 'popular' | 'newest' | 'makes' | 'likes' = 'relevant',
+    categoryId?: string,
+  ): Promise<ThingiverseSearchResponse> {
+    const url = new URL(`${this.baseUrl}/search/${term}/`);
+
+    // Add query parameters
+    url.searchParams.append('type', 'things');
+    url.searchParams.append('sort', sortBy);
+    url.searchParams.append('page', page.toString());
+    url.searchParams.append('per_page', perPage.toString());
+
+    if (categoryId) {
+      url.searchParams.append('category_id', categoryId);
+    }
+
+    return this.makeRequest<ThingiverseSearchResponse>(url.toString());
+  }
+
+  public async getFeaturedThings(
+    type: 'featured' | 'popular' | 'newest' | 'staff-picks' = 'featured',
+    page = 1,
+    perPage = 20,
+  ): Promise<Thing[]> {
+    let endpoint: string;
+
+    switch (type) {
+      case 'featured':
+        endpoint = `${this.baseUrl}/featured`;
+        break;
+      case 'popular':
+        endpoint = `${this.baseUrl}/popular`;
+        break;
+      case 'newest':
+        endpoint = `${this.baseUrl}/newest`;
+        break;
+      case 'staff-picks':
+        endpoint = `${this.baseUrl}/collections/featured`;
+        break;
+      default:
+        endpoint = `${this.baseUrl}/featured`;
+    }
+
+    const url = new URL(endpoint);
+    url.searchParams.append('page', page.toString());
+    url.searchParams.append('per_page', perPage.toString());
+
+    return this.makeRequest<Thing[]>(url.toString());
+  }
 }
