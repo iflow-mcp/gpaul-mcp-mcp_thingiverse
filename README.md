@@ -48,7 +48,7 @@ This MCP server wraps the Thingiverse API using Puppeteer to create a reliable i
    ```
 
 4. **Configure API token**
-   - Get a Thingiverse API token from the [Thingiverse Developer Portal](https://www.thingiverse.com/developers)
+   - Get a Thingiverse App Token from the [Thingiverse Developer Portal](https://www.thingiverse.com/developers)
    - Add your token to both `.env.development` and `.env.production` files:
      ```
      APP_TOKEN=your_api_token_here
