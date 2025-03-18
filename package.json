@@ -5,7 +5,9 @@
   "scripts": {
     "start": "cross-env NODE_ENV=production node -r tsconfig-paths/register dist/index.js",
     "dev": "cross-env NODE_ENV=development nodemon -r tsconfig-paths/register src/index.ts",
+    "prebuild": "ts-node scripts/prepare-build.ts",
     "build": "tsc --project tsconfig.json && tscpaths -p tsconfig.json -s ./src -o ./dist && ts-node scripts/copy-env-to-dist.ts",
+    "postbuild": "git checkout -- src/index.ts",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
