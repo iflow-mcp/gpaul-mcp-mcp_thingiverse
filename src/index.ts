@@ -7,9 +7,9 @@ const envFile = process.env.NODE_ENV === 'production' ? '.env.production' : '.en
 dotenv.config({ path: path.resolve(__dirname, envFile) });
 
 // Fallback to hard-coded token if env var not available
-if (!process.env.APP_TOKEN) {
-  process.env.APP_TOKEN = '472c46a1d5e39626ea93f7e04ecb5992';
-}
+// if (!process.env.APP_TOKEN) {
+//   process.env.APP_TOKEN = '472c46a1d5e39626ea93f7e04ecb5992';
+// }
 
 // Create MCP server instance
 export const mcpServer = new McpServer({
