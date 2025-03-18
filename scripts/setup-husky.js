@@ -16,8 +16,11 @@ if (!fs.existsSync(huskyDir)) {
 const preCommitContent = `#!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# Run lint-staged for code quality checks
 npx lint-staged
-npx jest
+
+# Run tests only for affected files
+npx ts-node scripts/run-relevant-tests.ts
 `;
 
 // Write the file with platform-specific line endings
@@ -27,3 +30,5 @@ fs.writeFileSync(preCommitFile, preCommitContent.replace(/\n/g, require('os').EO
 if (process.platform !== 'win32') {
   fs.chmodSync(preCommitFile, '755');
 }
+
+console.log('✅ Husky pre-commit hook has been configured successfully');

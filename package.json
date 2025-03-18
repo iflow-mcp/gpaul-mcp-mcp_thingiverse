@@ -5,12 +5,13 @@
   "scripts": {
     "start": "cross-env NODE_ENV=production node -r tsconfig-paths/register dist/index.js",
     "dev": "cross-env NODE_ENV=development nodemon -r tsconfig-paths/register src/index.ts",
-    "build": "tsc --project tsconfig.json && tscpaths -p tsconfig.json -s ./src -o ./dist",
+    "build": "tsc --project tsconfig.json && tscpaths -p tsconfig.json -s ./src -o ./dist && ts-node scripts/copy-env-to-dist.ts",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
-    "prepare": "husky install && node ./scripts/setup-husky.js"
+    "prepare": "husky install && node ./scripts/setup-husky.js",
+    "prod": "npm run build && npm run start"
   },
   "bin": {
     "thingiverse": "./dist/index.js"
