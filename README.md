@@ -167,9 +167,3 @@ When deploying to production:
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgements
-
-- [Thingiverse](https://www.thingiverse.com/) for providing the API
-- [Model Context Protocol](https://github.com/modelcontextprotocol/mcp) for enabling AI assistant integration
-- [Puppeteer](https://pptr.dev/) for browser automation capabilities
