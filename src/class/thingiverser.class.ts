@@ -142,7 +142,7 @@ export default class ThingiversePuppeteer {
   public async getFeaturedThings(
     type: 'featured' | 'popular' | 'newest' | 'staff-picks' = 'featured',
     page = 1,
-    perPage = 20,
+    perPage = 100,
   ): Promise<Thing[]> {
     let endpoint: string;
 
