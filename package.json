@@ -24,7 +24,6 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.7.0",
-    "axios": "^1.8.3",
     "dotenv": "^16.0.3",
     "puppeteer": "^24.4.0",
     "puppeteer-extra": "^3.3.6",
