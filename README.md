@@ -79,6 +79,63 @@ Or use the shorthand:
 npm run prod
 ```
 
+## 🔗 Integrating with Claude Desktop
+
+To add this MCP server to Claude Desktop and enable Thingiverse browsing capabilities:
+
+1. **Start the MCP server**
+   Make sure your server is running locally or on a remote host that Claude Desktop can access.
+
+2. **Open Claude Desktop settings**
+   - Launch Claude Desktop
+   - Click on your profile picture or icon in the top right
+   - Select "Settings" from the dropdown menu
+
+3. **Navigate to Extensions settings**
+   - In the Settings sidebar, click on "Extensions"
+   - Select "Add Custom MCP"
+
+4.1 **Configure the MCP connection**
+   - Name: `Thingiverse MCP` (or any name you prefer)
+   - URL: Enter the URL where your MCP server is running (e.g., `http://localhost:3000` for local development)
+   - Click "Add MCP"
+
+4.2 **Alternative Configure the MCP connection**
+   - You first need to build the project and provide your full path C:/.../Thingiverse/dist/index.js
+
+   ```json
+"thingiverse": {
+      "command": "node",
+      "args": [
+        "YOUR_CUSTOM_PATH/Thingiverse/dist/index.js"
+      ]
+    }
+```
+
+5. **Enable the MCP**
+   - Toggle the switch next to your newly added Thingiverse MCP to enable it
+   - Claude Desktop will attempt to connect to your MCP server
+
+6. **Verify connection**
+   - Start a new conversation with Claude
+   - Type "Can you help me find some 3D models on Thingiverse?"
+   - Claude should now be able to use the Thingiverse tools to search and browse models
+
+7. **Troubleshooting**
+   - If Claude cannot connect to your MCP server, check that:
+     - The server is running and accessible from Claude Desktop
+     - The correct URL is configured in Claude Desktop settings
+     - Your API token is valid and properly configured in the server
+
+### Usage Examples with Claude
+
+Once connected, you can ask Claude to:
+
+- "Find me some 3D printable smartphone stands on Thingiverse"
+- "Show me some popular 3D models in the gadgets category"
+- "Get me a random 3D model from Thingiverse"
+- "What categories of 3D models are available on Thingiverse?"
+
 ## 🧠 Available Tools
 
 The server exposes several tools that can be used by AI assistants:
