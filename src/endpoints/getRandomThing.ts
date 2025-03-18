@@ -20,7 +20,6 @@ mcpServer.tool('get-random-thing', 'Get random things from thingiverse', {}, asy
     const returnThings = [];
     for (const thing of things) {
       returnThings.push({
-        id: thing.id,
         name: thing.name,
         url: thing.public_url,
         likeCount: thing.like_count,

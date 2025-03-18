@@ -89,8 +89,8 @@ export default class ThingiversePuppeteer {
   // API Methods
   public async searchThings(term: string, categoryId?: string): Promise<ThingiverseSearchResponse> {
     const url = categoryId
-      ? `${this.baseUrl}/search/${term}/?type=things&category_id=${categoryId}&sort=relevant`
-      : `${this.baseUrl}/search/${term}/?type=things&sort=relevant`;
+      ? `${this.baseUrl}/search/${term}/?type=things&category_id=${categoryId}&sort=relevant&per_page=100`
+      : `${this.baseUrl}/search/${term}/?type=things&sort=relevant&per_page=100`;
 
     return this.makeRequest<ThingiverseSearchResponse>(url);
   }
