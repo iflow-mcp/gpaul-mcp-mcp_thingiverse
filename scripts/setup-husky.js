@@ -20,7 +20,7 @@ const preCommitContent = `#!/usr/bin/env sh
 npx lint-staged
 
 # Run tests only for affected files
-npx ts-node scripts/run-relevant-tests.ts
+npx jest
 `;
 
 // Write the file with platform-specific line endings
