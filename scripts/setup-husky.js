@@ -17,6 +17,7 @@ const preCommitContent = `#!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
 npx lint-staged
+npx jest
 `;
 
 // Write the file with platform-specific line endings

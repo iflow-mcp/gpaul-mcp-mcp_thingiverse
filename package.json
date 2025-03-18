@@ -4,7 +4,7 @@
   "author": "Gpaul | Faldin",
   "scripts": {
     "start": "cross-env NODE_ENV=production node -r tsconfig-paths/register dist/index.js",
-    "dev": "cross-env NODE_ENV=development nodemon -r tsconfig-paths/register --project tsconfig.node.json src/index.ts",
+    "dev": "cross-env NODE_ENV=development nodemon -r tsconfig-paths/register src/index.ts",
     "build": "tsc --project tsconfig.json && tscpaths -p tsconfig.json -s ./src -o ./dist",
     "lint": "eslint . --ext .ts",
     "lint:fix": "eslint . --ext .ts --fix",

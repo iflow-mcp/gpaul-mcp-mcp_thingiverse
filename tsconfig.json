@@ -13,7 +13,10 @@
     "resolveJsonModule": true,
     "baseUrl": "./src",
     "paths": {
-      "@/*": ["*"]
+      "@/*": ["*"],
+      "@utils/*": ["utils/*"],
+      "@class/*": ["class/*"],
+      "@types/*": ["types/*"]
     }
   },
   "include": ["src/**/*"],

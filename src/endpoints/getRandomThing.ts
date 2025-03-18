@@ -1,8 +1,8 @@
-import Thingiverser from '@/class/thingiverser.class';
+import ThingiversePuppeteer from '@/class/thingiverser.class';
 import { mcpServer } from '@/index';
 
 mcpServer.tool('get-random-thing', 'Get random things from thingiverse', {}, async () => {
-  const thingiverser = new Thingiverser(process.env.APP_TOKEN as string);
+  const thingiverser = new ThingiversePuppeteer(process.env.APP_TOKEN as string);
   await thingiverser.init();
 
   try {
