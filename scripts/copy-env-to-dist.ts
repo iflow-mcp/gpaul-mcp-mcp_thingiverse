@@ -11,6 +11,17 @@ if (!fs.existsSync(distDir)) {
   fs.mkdirSync(distDir, { recursive: true });
 }
 
+// Add shebang to index.js
+const indexPath = path.resolve(distDir, 'index.js');
+if (fs.existsSync(indexPath)) {
+  let content = fs.readFileSync(indexPath, 'utf8');
+  if (!content.startsWith('#!/usr/bin/env node')) {
+    content = '#!/usr/bin/env node\n' + content;
+    fs.writeFileSync(indexPath, content);
+    console.log('✅ Shebang added to dist/index.js');
+  }
+}
+
 // Check if .env.production exists
 if (fs.existsSync(prodEnvPath)) {
   // Copy .env.production to dist folder
